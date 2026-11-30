@@ -168,3 +168,7 @@ with 코워크, 옵시디언, 헤르메스 에이전트, LLM 위키
 - 스킬 오류나 설치 문제는 이 저장소의 **Issues**에 남겨 주세요.
 - 사용 질문과 활용 사례는 카카오톡 오픈채팅 [AI 책쓰기: 집필의 기술](https://open.kakao.com/o/ghqbvP0h)에서 나눕니다.
 - 라이선스: [LICENSE](./LICENSE) 참조
+
+---
+
+**다른 스킬 보기**: 홍작가가 배포한 스킬 전체 목록은 [github.com/methylo](https://github.com/methylo)에 있습니다.
