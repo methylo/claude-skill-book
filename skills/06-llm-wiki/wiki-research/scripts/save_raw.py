@@ -93,7 +93,13 @@ def main():
     args = ap.parse_args()
 
     try:
-        raw_dir = Path(args.raw_dir)
+        raw_dir = Path(args.raw_dir).expanduser().resolve()
+        # raw-dir는 위키 vault 하위의 "raw" 폴더만 가리켜야 한다. 이름 검증 없이
+        # mkdir(parents=True)를 그대로 쓰면 '/etc/cron.d' 같은 임의 시스템 경로에
+        # 디렉터리·파일을 생성할 수 있다(경로 주입).
+        if raw_dir.name != "raw":
+            print(json.dumps({"status": "error", "reason": "raw-dir는 이름이 'raw'인 폴더여야 함"}, ensure_ascii=False))
+            sys.exit(1)
         raw_dir.mkdir(parents=True, exist_ok=True)
 
         # 중복 점검 (같은 source URL)
