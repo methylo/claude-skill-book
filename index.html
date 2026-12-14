@@ -9,8 +9,8 @@
   :root { --bg:#fdfcfa; --card:#f7f2ec; --line:#e2dcd6; --ink:#1f1d1b; --soft:#4a4540; --muted:#6b655f; --accent:#c9654d; --accent-deep:#b0523c; }
   * { box-sizing:border-box; margin:0; }
   body { background:var(--bg); color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif; line-height:1.5; }
-  header { max-width:1120px; margin:0 auto; padding:64px 24px 24px; display:flex; gap:32px; align-items:flex-start; }
-  header img { width:140px; flex:none; box-shadow:0 2px 12px rgba(31,29,27,.12); }
+  header { max-width:1120px; margin:0 auto; padding:64px 24px 24px; display:flex; gap:48px; align-items:center; }
+  header img { width:240px; flex:none; box-shadow:0 2px 12px rgba(31,29,27,.12); }
   header .bar { width:48px; height:4px; background:var(--accent); margin-bottom:20px; }
   h1 { font-size:clamp(28px,4vw,40px); line-height:1.25; word-break:keep-all; }
   header .sub { margin-top:6px; color:var(--soft); font-size:17px; word-break:keep-all; }
@@ -19,7 +19,7 @@
   header .buy { margin-top:16px; display:flex; gap:24px; flex-wrap:wrap; }
   header .buy a { color:var(--accent-deep); font-weight:700; font-size:17px; text-decoration:none; }
   header .buy a:hover { text-decoration:underline; }
-  @media (max-width:640px) { header { flex-direction:column; gap:20px; padding-top:40px; } header img { width:110px; } }
+  @media (max-width:640px) { header { flex-direction:column; align-items:flex-start; gap:20px; padding-top:40px; } header img { width:180px; } }
   nav { max-width:1120px; margin:0 auto; padding:8px 24px 24px; display:flex; gap:8px; flex-wrap:wrap; }
   nav button { font:inherit; font-size:15px; padding:8px 16px; border:1px solid var(--line); background:transparent; color:var(--soft); cursor:pointer; }
   nav button[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:var(--bg); }
