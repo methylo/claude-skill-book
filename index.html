@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클로드 스킬 가이드 실습 스킬 40개 · HONGS LAB</title>
+<meta name="description" content="〈클로드 스킬 가이드〉에서 다룬 클로드 스킬 40개를 골라 받는 페이지">
+<style>
+  :root { --bg:#fdfcfa; --card:#f7f2ec; --line:#e2dcd6; --ink:#1f1d1b; --soft:#4a4540; --muted:#6b655f; --accent:#c9654d; --accent-deep:#b0523c; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif; line-height:1.5; }
+  header { max-width:1120px; margin:0 auto; padding:64px 24px 24px; display:flex; gap:32px; align-items:flex-start; }
+  header img { width:140px; flex:none; box-shadow:0 2px 12px rgba(31,29,27,.12); }
+  header .bar { width:48px; height:4px; background:var(--accent); margin-bottom:20px; }
+  h1 { font-size:clamp(28px,4vw,40px); line-height:1.25; word-break:keep-all; }
+  header .sub { margin-top:6px; color:var(--soft); font-size:17px; word-break:keep-all; }
+  header .lead { margin-top:16px; color:var(--muted); font-size:17px; word-break:keep-all; max-width:720px; }
+  header .by { margin-top:12px; color:var(--muted); font-size:14px; }
+  @media (max-width:640px) { header { flex-direction:column; gap:20px; padding-top:40px; } header img { width:110px; } }
+  nav { max-width:1120px; margin:0 auto; padding:8px 24px 24px; display:flex; gap:8px; flex-wrap:wrap; }
+  nav button { font:inherit; font-size:15px; padding:8px 16px; border:1px solid var(--line); background:transparent; color:var(--soft); cursor:pointer; }
+  nav button[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:var(--bg); }
+  main { max-width:1120px; margin:0 auto; padding:0 24px 80px; display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:24px; }
+  .item { background:var(--card); display:flex; flex-direction:column; }
+  .item[hidden] { display:none; }
+  .body { padding:20px 24px 16px; display:flex; flex-direction:column; gap:8px; }
+  .cat { font-size:13px; color:var(--accent-deep); }
+  .item h2 { font-size:20px; line-height:1.35; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-weight:700; }
+  .item h2 a { color:inherit; text-decoration:none; }
+  .item h2 a:hover { color:var(--accent-deep); }
+  .item p { font-size:15px; color:var(--soft); word-break:keep-all; }
+  .chs { display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
+  .ch { font-size:13px; padding:2px 8px; border:1px solid var(--accent); color:var(--accent-deep); }
+  .ch.intro { border-color:var(--line); color:var(--muted); }
+  .actions { display:flex; gap:8px; padding:0 24px 24px; margin-top:auto; }
+  .actions a { font-size:14px; padding:8px 14px; text-decoration:none; border:1px solid var(--ink); color:var(--ink); }
+  .actions a.primary { background:var(--ink); color:var(--bg); }
+  .actions a:hover { border-color:var(--accent-deep); }
+  footer { max-width:1120px; margin:0 auto; padding:24px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+  footer a { color:inherit; }
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/cover.jpg" alt="클로드 스킬 가이드 표지">
+  <div>
+    <div class="bar"></div>
+    <h1>클로드 스킬 가이드</h1>
+    <p class="sub">with 코워크, 옵시디언, 헤르메스 에이전트, LLM 위키</p>
+    <p class="lead">책에서 다룬 클로드 스킬 40개를 골라 받는 곳입니다. 지금 읽는 장의 스킬부터 받아 클로드에 등록합니다.</p>
+    <p class="by">홍순성(홍작가) · 한빛미디어 · 2026년 11월 5일 · 초판 기준 v1.0</p>
+  </div>
+</header>
+<nav id="filters" aria-label="분류"><button type="button" data-id="all" aria-pressed="true">전체 40</button><button type="button" data-id="01-writing" aria-pressed="false">글쓰기 7</button><button type="button" data-id="02-book" aria-pressed="false">책쓰기 체인 7</button><button type="button" data-id="03-novel" aria-pressed="false">소설 3</button><button type="button" data-id="04-lecture" aria-pressed="false">강의 파이프라인 5</button><button type="button" data-id="05-research" aria-pressed="false">리서치 3</button><button type="button" data-id="06-llm-wiki" aria-pressed="false">LLM Wiki 4</button><button type="button" data-id="07-bizplan" aria-pressed="false">사업계획서 3</button><button type="button" data-id="08-office" aria-pressed="false">실무 문서 4</button><button type="button" data-id="09-image" aria-pressed="false">이미지 4</button></nav>
+<main id="skills">
+  <article class="item" data-cat="01-writing">
+    <div class="body">
+      <span class="cat">글쓰기</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/01-writing/write-content/">write-content</a></h2>
+      <p>채널을 정하지 않은 글 한 편. 모든 글쓰기 스킬의 기본형</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">4장</span><span class="ch">10장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/01-writing/write-content.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="01-writing">
+    <div class="body">
+      <span class="cat">글쓰기</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/01-writing/write-blog/">write-blog</a></h2>
+      <p>워드프레스 블로그 글. 검색 유입용 소제목·내부 링크</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">2장</span><span class="ch">18장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/01-writing/write-blog.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="01-writing">
+    <div class="body">
+      <span class="cat">글쓰기</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/01-writing/write-naver-info/">write-naver-info</a></h2>
+      <p>네이버 블로그 정보글. 검색 노출·모바일 가독성</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">11장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/01-writing/write-naver-info.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="01-writing">
+    <div class="body">
+      <span class="cat">글쓰기</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/01-writing/write-facebook/">write-facebook</a></h2>
+      <p>페이스북 긴 글. 더보기·댓글 반응을 노린 첫 문장 설계</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">2장</span><span class="ch">9장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/01-writing/write-facebook.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="01-writing">
+    <div class="body">
+      <span class="cat">글쓰기</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/01-writing/write-facebook-essay/">write-facebook-essay</a></h2>
+      <p>페이스북 일상 에세이. 메모를 넣으면 바로 완성(1단계)</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">5장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/01-writing/write-facebook-essay.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="01-writing">
+    <div class="body">
+      <span class="cat">글쓰기</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/01-writing/write-brunch/">write-brunch</a></h2>
+      <p>브런치 글. 제목 20자·에디터 노출·연재 구성</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">9장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/01-writing/write-brunch.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="01-writing">
+    <div class="body">
+      <span class="cat">글쓰기</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/01-writing/write-essay/">write-essay</a></h2>
+      <p>에세이 한 편. 주장보다 대상을 보는 시선부터 정함</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">12장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/01-writing/write-essay.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="02-book">
+    <div class="body">
+      <span class="cat">책쓰기 체인</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/02-book/book-planning/">book-planning</a></h2>
+      <p>책 기획. 콘셉트·독자·목차 → 출판 기획서</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">14장</span><span class="ch">20장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/02-book/book-planning.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="02-book">
+    <div class="body">
+      <span class="cat">책쓰기 체인</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/02-book/book-research/">book-research</a></h2>
+      <p>챕터별 자료 조사. 집필 때 바로 펴 보는 참조 카드</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">14장</span><span class="ch">20장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/02-book/book-research.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="02-book">
+    <div class="body">
+      <span class="cat">책쓰기 체인</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/02-book/book-writing-pro/">book-writing-pro</a></h2>
+      <p>실용서 챕터 집필. 작가 관점과 내 경험을 넣어 씀</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">14장</span><span class="ch">20장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/02-book/book-writing-pro.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="02-book">
+    <div class="body">
+      <span class="cat">책쓰기 체인</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/02-book/book-editing/">book-editing</a></h2>
+      <p>원고 퇴고. 구조 → 문장 → 교정 3번에 나눠 고침</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">5장</span><span class="ch">14장</span><span class="ch">20장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/02-book/book-editing.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="02-book">
+    <div class="body">
+      <span class="cat">책쓰기 체인</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/02-book/book-feedback-reader/">book-feedback-reader</a></h2>
+      <p>독자 피드백. 가상 독자 3~5명이 막히는 지점 찾기</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">5장</span><span class="ch">14장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/02-book/book-feedback-reader.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="02-book">
+    <div class="body">
+      <span class="cat">책쓰기 체인</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/02-book/book-feedback-editor/">book-feedback-editor</a></h2>
+      <p>편집자 피드백. 콘셉트·목차·차별점·시장 리스크 진단</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch intro">0장 소개 목록</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/02-book/book-feedback-editor.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="02-book">
+    <div class="body">
+      <span class="cat">책쓰기 체인</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/02-book/book-citation/">book-citation</a></h2>
+      <p>출처 정리. 인용을 찾아 본문 출처와 참고문헌 작성</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">14장</span><span class="ch">20장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/02-book/book-citation.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="03-novel">
+    <div class="body">
+      <span class="cat">소설</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/03-novel/book-planning-novel/">book-planning-novel</a></h2>
+      <p>소설 기획. 소재·장르·인물·플롯을 정해 기획안 1쪽</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch intro">0장 소개 목록</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/03-novel/book-planning-novel.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="03-novel">
+    <div class="body">
+      <span class="cat">소설</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/03-novel/book-novel/">book-novel</a></h2>
+      <p>소설 본문 집필. 장면 단위로 인물·시점·대화 배치</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch intro">0장 소개 목록</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/03-novel/book-novel.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="03-novel">
+    <div class="body">
+      <span class="cat">소설</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/03-novel/book-novel-voice/">book-novel-voice</a></h2>
+      <p>소설 문체 정하기. 시험 원고를 읽고 문체 규칙 작성</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch intro">0장 소개 목록</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/03-novel/book-novel-voice.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="04-lecture">
+    <div class="body">
+      <span class="cat">강의 파이프라인</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/04-lecture/lecture-plan/">lecture-plan</a></h2>
+      <p>강의 기획서. 대상·학습 목표·꼭지별 목차와 시간</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">15장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/04-lecture/lecture-plan.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="04-lecture">
+    <div class="body">
+      <span class="cat">강의 파이프라인</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/04-lecture/lecture-research/">lecture-research</a></h2>
+      <p>강의 자료 조사. 꼭지마다 사례·수치·실습 소재 정리</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">15장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/04-lecture/lecture-research.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="04-lecture">
+    <div class="body">
+      <span class="cat">강의 파이프라인</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/04-lecture/lecture-blueprint/">lecture-blueprint</a></h2>
+      <p>슬라이드 설계. 장마다 제목·핵심 메시지를 먼저 확정</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">15장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/04-lecture/lecture-blueprint.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="04-lecture">
+    <div class="body">
+      <span class="cat">강의 파이프라인</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/04-lecture/lecture-slides/">lecture-slides</a></h2>
+      <p>슬라이드 파일(.pptx) 생성. 설계대로 만들고 발표 노트까지</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">15장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/04-lecture/lecture-slides.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="04-lecture">
+    <div class="body">
+      <span class="cat">강의 파이프라인</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/04-lecture/lecture-review/">lecture-review</a></h2>
+      <p>완성 슬라이드 점검. 흐름·분량·시각 자료를 보고 수정</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">15장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/04-lecture/lecture-review.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="05-research">
+    <div class="body">
+      <span class="cat">리서치</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/05-research/research-topic/">research-topic</a></h2>
+      <p>주제 하나 조사 → 참조 노트 1개. 기본·심화 중 선택</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">18장</span><span class="ch">21장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/05-research/research-topic.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="05-research">
+    <div class="body">
+      <span class="cat">리서치</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/05-research/research-mega-topic/">research-mega-topic</a></h2>
+      <p>큰 주제 1개 → 하위 주제 10개 노트를 한 번에 생성</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch intro">0장 소개 목록</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/05-research/research-mega-topic.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="05-research">
+    <div class="body">
+      <span class="cat">리서치</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/05-research/research-report/">research-report</a></h2>
+      <p>조사 결과 → 남에게 낼 보고서. 5개 절 고정 양식</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">3장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/05-research/research-report.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="06-llm-wiki">
+    <div class="body">
+      <span class="cat">LLM Wiki</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/06-llm-wiki/wiki-research/">wiki-research</a></h2>
+      <p>위키용 자료 조사. 원문을 보존하고 출처를 확인</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch intro">0장 소개 목록</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/06-llm-wiki/wiki-research.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="06-llm-wiki">
+    <div class="body">
+      <span class="cat">LLM Wiki</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/06-llm-wiki/wiki-ingest/">wiki-ingest</a></h2>
+      <p>자료 → 위키 페이지. 흩어진 노트를 찾아 쓰는 형태로 저장</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">21장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/06-llm-wiki/wiki-ingest.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="06-llm-wiki">
+    <div class="body">
+      <span class="cat">LLM Wiki</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/06-llm-wiki/wiki-activate/">wiki-activate</a></h2>
+      <p>위키 → 글·강의·책 원고. 쌓아 둔 위키를 소스로 활용</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">21장</span><span class="ch">22장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/06-llm-wiki/wiki-activate.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="06-llm-wiki">
+    <div class="body">
+      <span class="cat">LLM Wiki</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/06-llm-wiki/wiki-audit/">wiki-audit</a></h2>
+      <p>위키 점검. 중복·충돌·오래된 내용 정리</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">21장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/06-llm-wiki/wiki-audit.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="07-bizplan">
+    <div class="body">
+      <span class="cat">사업계획서</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/07-bizplan/bizplan-research/">bizplan-research</a></h2>
+      <p>사업계획서 사전 조사. 시장·사례·자금·경쟁·내 정보 5가지 카드</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">19장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/07-bizplan/bizplan-research.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="07-bizplan">
+    <div class="body">
+      <span class="cat">사업계획서</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/07-bizplan/bizplan-kstartup/">bizplan-kstartup</a></h2>
+      <p>K-Startup 사업계획서 본문(.docx). 문제·해결·성장·팀 4영역</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">19장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/07-bizplan/bizplan-kstartup.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="07-bizplan">
+    <div class="body">
+      <span class="cat">사업계획서</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/07-bizplan/bizplan-kstartup-pitch/">bizplan-kstartup-pitch</a></h2>
+      <p>사업계획서 → 발표용 피치덱 17장(.pptx)</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">19장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/07-bizplan/bizplan-kstartup-pitch.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="08-office">
+    <div class="body">
+      <span class="cat">실무 문서</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/08-office/email-business/">email-business</a></h2>
+      <p>업무 이메일. 같은 내용을 정중·중립·간결 3가지 톤으로</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">13장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/08-office/email-business.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="08-office">
+    <div class="body">
+      <span class="cat">실무 문서</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/08-office/meeting-minutes/">meeting-minutes</a></h2>
+      <p>회의 메모·녹취 → 회의록. 결정사항과 할 일·담당·기한</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">13장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/08-office/meeting-minutes.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="08-office">
+    <div class="body">
+      <span class="cat">실무 문서</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/08-office/report-weekly/">report-weekly</a></h2>
+      <p>주간 업무 보고. 한 일·할 일·이슈를 고정 양식으로</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">13장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/08-office/report-weekly.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="08-office">
+    <div class="body">
+      <span class="cat">실무 문서</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/08-office/report-monitoring/">report-monitoring</a></h2>
+      <p>월간 보고서. 표·수치를 현황·이슈·조치·계획 순서로</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">13장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/08-office/report-monitoring.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="09-image">
+    <div class="body">
+      <span class="cat">이미지</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/09-image/book-cover/">book-cover</a></h2>
+      <p>원고 → 책 표지 이미지 프롬프트. 장르별 표지 문법 반영</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch intro">0장 소개 목록</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/09-image/book-cover.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="09-image">
+    <div class="body">
+      <span class="cat">이미지</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/09-image/book-illustration/">book-illustration</a></h2>
+      <p>원고 → 챕터별 삽화 프롬프트. 그림체를 한 권 안에서 통일</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch intro">0장 소개 목록</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/09-image/book-illustration.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="09-image">
+    <div class="body">
+      <span class="cat">이미지</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/09-image/image-thumbnail/">image-thumbnail</a></h2>
+      <p>블로그 원고 → 대표 이미지(썸네일) 프롬프트</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch">18장</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/09-image/image-thumbnail.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+  <article class="item" data-cat="09-image">
+    <div class="body">
+      <span class="cat">이미지</span>
+      <h2><a href="https://github.com/methylo/claude-skill-book/tree/main/skills/09-image/image-infographic/">image-infographic</a></h2>
+      <p>강의 원고 → 슬라이드용 인포그래픽 이미지 프롬프트</p>
+      <div class="chs" aria-label="책에서 다루는 곳"><span class="ch intro">0장 소개 목록</span></div>
+    </div>
+    <div class="actions"><a class="primary" href="dist/09-image/image-infographic.skill" download>.skill 다운로드</a><a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a></div>
+  </article>
+</main>
+<footer>
+  <a href="https://sshong.com/21913">이 저장소 소개 글: 〈클로드 스킬 가이드〉 실습 스킬 40개, 깃허브에서 골라 받는 방법</a><br>
+  홍순성 · HONGS LAB · <a href="https://github.com/methylo/claude-skill-book">저장소</a> · <a href="https://github.com/methylo/claude-skill-book/blob/main/INSTALL.md">설치 방법</a> · <a href="https://sshong.com">sshong.com</a>
+</footer>
+<script>
+(() => {
+  const nav = document.getElementById('filters');
+  const items = document.querySelectorAll('#skills .item');
+  nav.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const id = b.dataset.id;
+    nav.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    items.forEach(it => { it.hidden = id !== 'all' && it.dataset.cat !== id; });
+  });
+})();
+</script>
+</body>
+</html>
+
