@@ -16,6 +16,9 @@
   header .sub { margin-top:6px; color:var(--soft); font-size:17px; word-break:keep-all; }
   header .lead { margin-top:16px; color:var(--muted); font-size:17px; word-break:keep-all; max-width:720px; }
   header .by { margin-top:12px; color:var(--muted); font-size:14px; }
+  header .buy { margin-top:16px; display:flex; gap:24px; flex-wrap:wrap; }
+  header .buy a { color:var(--accent-deep); font-weight:700; font-size:17px; text-decoration:none; }
+  header .buy a:hover { text-decoration:underline; }
   @media (max-width:640px) { header { flex-direction:column; gap:20px; padding-top:40px; } header img { width:110px; } }
   nav { max-width:1120px; margin:0 auto; padding:8px 24px 24px; display:flex; gap:8px; flex-wrap:wrap; }
   nav button { font:inherit; font-size:15px; padding:8px 16px; border:1px solid var(--line); background:transparent; color:var(--soft); cursor:pointer; }
@@ -49,6 +52,7 @@
     <p class="sub">with 코워크, 옵시디언, 헤르메스 에이전트, LLM 위키</p>
     <p class="lead">책에서 다룬 클로드 스킬 40개를 골라 받는 곳입니다. 지금 읽는 장의 스킬부터 받아 클로드에 등록합니다.</p>
     <p class="by">홍순성(홍작가) · 한빛미디어 · 2026년 11월 5일 · 초판 기준 v1.0</p>
+    <p class="buy"><a href="https://product.kyobobook.co.kr/detail/S000221817055">교보문고 ↗</a><a href="https://www.yes24.com/product/goods/199636519">예스24 ↗</a><a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=405609923">알라딘 ↗</a></p>
   </div>
 </header>
 <nav id="filters" aria-label="분류"><button type="button" data-id="all" aria-pressed="true">전체 40</button><button type="button" data-id="01-writing" aria-pressed="false">글쓰기 7</button><button type="button" data-id="02-book" aria-pressed="false">책쓰기 체인 7</button><button type="button" data-id="03-novel" aria-pressed="false">소설 3</button><button type="button" data-id="04-lecture" aria-pressed="false">강의 파이프라인 5</button><button type="button" data-id="05-research" aria-pressed="false">리서치 3</button><button type="button" data-id="06-llm-wiki" aria-pressed="false">LLM Wiki 4</button><button type="button" data-id="07-bizplan" aria-pressed="false">사업계획서 3</button><button type="button" data-id="08-office" aria-pressed="false">실무 문서 4</button><button type="button" data-id="09-image" aria-pressed="false">이미지 4</button></nav>
